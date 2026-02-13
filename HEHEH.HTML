@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WILL YOU BE MY VALENTINE? GEHEHEHEHHE ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff0f5 0%, #ffe4e9 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 12px;
+        }
+
+        /* floating heart balloons container */
+        .heart-balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
+            opacity: 0.7;
+            filter: drop-shadow(0 8px 12px rgba(255, 80, 120, 0.3));
+            animation: floatAround 18s infinite alternate ease-in-out;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        /* multiple hearts with different positions */
+        .heart:nth-child(1) { top: 10%; left: 5%; animation-duration: 22s; }
+        .heart:nth-child(2) { bottom: 15%; right: 3%; animation-duration: 19s; }
+        .heart:nth-child(3) { top: 40%; left: 75%; animation-duration: 25s; }
+        .heart:nth-child(4) { top: 70%; left: 10%; animation-duration: 20s; }
+        .heart:nth-child(5) { bottom: 12%; left: 40%; animation-duration: 24s; }
+        .heart:nth-child(6) { top: 12%; right: 15%; animation-duration: 21s; }
+        .heart:nth-child(7) { bottom: 25%; right: 25%; animation-duration: 27s; }
+        .heart:nth-child(8) { top: 80%; left: 80%; animation-duration: 26s; }
+        .heart:nth-child(9) { top: 50%; left: 20%; animation-duration: 23s; }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(20px, -30px) rotate(6deg) scale(1.1); }
+            50% { transform: translate(-15px, -50px) rotate(-5deg) scale(0.95); }
+            75% { transform: translate(25px, -15px) rotate(8deg) scale(1.05); }
+            100% { transform: translate(-20px, -35px) rotate(-3deg) scale(1); }
+        }
+
+        /* main card */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 40px rgba(230, 80, 120, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 8vw, 3.2rem);
+            font-weight: 700;
+            color: #b13e5c;
+            text-shadow: 2px 2px 0 #ffe2e8;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .question {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin: 1rem 0 1.8rem;
+            color: #511c2b;
+            font-weight: 600;
+            background: rgba(255, 220, 230, 0.6);
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+            line-height: 1.3;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 1rem;
+            position: relative;
+            min-height: 100px;
+            width: 100%;
+        }
+
+        .btn {
+            font-size: clamp(1.8rem, 6vw, 2.2rem);
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: #ff8da1;
+            color: white;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 0 #9e3b52, 0 4px 15px rgba(255, 70, 120, 0.5);
+            transition: all 0.1s ease;
+            min-width: 130px;
+            border: 2px solid #ffeef2;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-yes {
+            background: #ff4d6d;
+            box-shadow: 0 8px 0 #b13e5c, 0 4px 15px #ff4d6d;
+        }
+
+        .btn-no {
+            background: #fba0b3;
+            box-shadow: 0 8px 0 #b15b6e, 0 4px 15px #fba0b3;
+            position: absolute !important; /* will be moved by JS */
+            z-index: 50;
+            margin: 0; /* reset any flex margin */
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #9e3b52, 0 6px 18px #ff4d6d;
+        }
+
+        .btn-yes:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #b13e5c, 0 6px 18px #ff4d6d;
+        }
+
+        .hidden-message {
+            opacity: 0;
+            visibility: hidden;
+            max-height: 0;
+            transition: opacity 0.5s ease, visibility 0s 0.5s;
+            background: #ffecf0;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+            border: 2px solid white;
+            box-shadow: inset 0 2px 10px #ffb6c1;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .hidden-message.show {
+            opacity: 1;
+            visibility: visible;
+            max-height: 600px;
+            transition: opacity 0.5s ease, visibility 0s 0s;
+            padding: 1.5rem 1.2rem;
+        }
+
+        .message-content {
+            font-size: clamp(1.4rem, 5vw, 1.9rem);
+            color: #a13552;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .message-content span {
+            display: block;
+            font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+            background: white;
+            border-radius: 30px;
+            padding: 0.6rem 0.8rem;
+            margin: 15px 0 10px;
+            color: #d63c5e;
+            box-shadow: 0 3px 0 #ffb8c6;
+            word-break: break-word;
+        }
+
+        .heart-emoji-big {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            filter: drop-shadow(0 4px 6px red);
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: #c1697e;
+            opacity: 0.8;
+        }
+
+        /* responsive extra tweaks */
+        @media (max-width: 450px) {
+            .card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 40px;
+            }
+            .btn {
+                min-width: 110px;
+                padding: 0.8rem 1rem;
+            }
+            .buttons {
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- floating heart balloons (moving around) -->
+    <div class="heart-balloons">
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+    </div>
+
+    <div class="card" id="mainCard">
+        <h1>💝HEHEHEHEHH BABYYYYYYY💝</h1>
+        <div class="question">WILL YOU BE MY VALENTINE? (GEHEHEHEHHE NO GOING BACK LILLL POOKIE😁😁)</div>
+
+        <div class="buttons" id="buttonArea">
+            <button class="btn btn-yes" id="yesButton">YES</button>
+            <button class="btn btn-no" id="noButton">NO</button>
+        </div>
+
+        <!-- hidden message (shows after yes) -->
+        <div id="hiddenMessage" class="hidden-message">
+            <div class="message-content">
+                🥰 GEHEHEHEHEH YEEYYEYEYEY I LOVEEEEEEE YOOOOOUUUUU SOOOO MUCHHHHHH KUNJIIIII PENNEEEE...WAIT FOR YOUR SURPRIZEE GHEHEHEH..! 🥰<br>
+                <span>LILLLLL CUTIEEE AANAAKUTYYYYYYY MWAHHHHHHHHH😘😘😘</span>
+                <span style="font-size:clamp(1.2rem,4vw,1.6rem);">❤❤HAPPYYY VALENTINESSS DAYYYYYY SWEETYYY BABYSS❤❤ </span>
+                <div style="margin: 15px 0;" class="heart-emoji-big">❤️ ❤️ ❤️</div>
+                <div style="font-size: clamp(1.3rem,4.5vw,1.8rem);">ILYSMMMM😘💕...I MISSS YOUUU KINGINGINYEEE..MWAHHHH..BE HAPPYY MY LILL GURLLL✨✨</div>
+            </div>
+        </div>
+        <footer>WITH SOOOOOOO MUCHHHHHHH LOVEEEEE YOURRRR ANNOYINGGG LILL BOYFRIEND AKA (SUO & BC😉😎) ✨</footer>
+    </div>
+
+    <script>
+        (function() {
+            const yesBtn = document.getElementById('yesButton');
+            const noBtn = document.getElementById('noButton');
+            const messageDiv = document.getElementById('hiddenMessage');
+            const buttonArea = document.getElementById('buttonArea');
+            
+            // make buttonArea relative for absolute positioning of NO button
+            buttonArea.style.position = 'relative';
+            noBtn.style.position = 'absolute';
+            yesBtn.style.position = 'relative';  // keep YES in flow
+            yesBtn.style.zIndex = '10';
+            noBtn.style.zIndex = '20';
+            noBtn.style.transition = 'left 0.08s ease, top 0.08s ease';
+
+            // function to get safe boundaries inside buttonArea
+            function getRandomPosition() {
+                const areaRect = buttonArea.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // button width/height (including margins/paddings)
+                const btnWidth = btnRect.width;
+                const btnHeight = btnRect.height;
+                
+                // available space with padding (keep button fully inside buttonArea)
+                const padding = 8;
+                const maxLeft = Math.max(0, areaRect.width - btnWidth - padding);
+                const maxTop = Math.max(0, areaRect.height - btnHeight - padding);
+                
+                // ensure we don't go negative
+                let left = Math.min(maxLeft, Math.random() * (maxLeft));
+                let top = Math.min(maxTop, Math.random() * (maxTop));
+                
+                // but sometimes tease: allow slight overflow horizontally (still visible)
+                if (Math.random() > 0.7) {
+                    left = Math.min(areaRect.width - btnWidth + 10, Math.max(-10, left + (Math.random() * 20 - 10)));
+                }
+                if (Math.random() > 0.8) {
+                    top = Math.min(areaRect.height - btnHeight + 8, Math.max(-8, top + (Math.random() * 16 - 8)));
+                }
+                
+                // clamp to keep button mostly on screen
+                left = Math.min(areaRect.width - btnWidth + 5, Math.max(-5, left));
+                top = Math.min(areaRect.height - btnHeight + 5, Math.max(-5, top));
+                
+                return { left, top };
+            }
+
+            function moveNoButton() {
+                const { left, top } = getRandomPosition();
+                noBtn.style.left = left + 'px';
+                noBtn.style.top = top + 'px';
+                noBtn.style.right = 'auto';
+                noBtn.style.bottom = 'auto';
+            }
+
+            // event listeners for both desktop & mobile
+            function handleMoveAttempt(e) {
+                e.preventDefault();  // prevent accidental click/tap
+                moveNoButton();
+                return false;
+            }
+
+            // desktop & mobile (touch)
+            noBtn.addEventListener('mouseenter', handleMoveAttempt);
+            noBtn.addEventListener('touchstart', handleMoveAttempt, { passive: false });
+            
+            // also move on touchmove to be extra sneaky (but not too frequent)
+            noBtn.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            }, { passive: false });
+
+            // if somehow the NO button gets clicked (very rare), treat as YES
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                revealYesMessage();
+            });
+
+            // YES button click
+            yesBtn.addEventListener('click', function() {
+                revealYesMessage();
+            });
+
+            function revealYesMessage() {
+                messageDiv.classList.add('show');
+                // transform NO button into a heart (disable it)
+                noBtn.textContent = '❤️';
+                noBtn.disabled = true;
+                noBtn.style.opacity = '0.8';
+                noBtn.style.cursor = 'default';
+                noBtn.style.background = '#ffb6c1';
+                noBtn.style.boxShadow = '0 4px 0 #b15b6e';
+                // remove all moving events
+                noBtn.removeEventListener('mouseenter', handleMoveAttempt);
+                noBtn.removeEventListener('touchstart', handleMoveAttempt);
+                noBtn.removeEventListener('touchmove', handleMoveAttempt);
+                // also optionally position it somewhere nice (next to yes)
+                noBtn.style.left = 'auto';
+                noBtn.style.right = '10px';
+                noBtn.style.top = '0px';
+                noBtn.style.position = 'absolute';  // keep it absolute but stable
+            }
+
+            // initial random position
+            window.addEventListener('load', function() {
+                moveNoButton();
+                // set a little delay to ensure layout is stable
+                setTimeout(moveNoButton, 50);
+            });
+
+            // reposition on resize and orientation change
+            window.addEventListener('resize', function() {
+                if (!noBtn.disabled) {
+                    moveNoButton();
+                }
+            });
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    if (!noBtn.disabled) moveNoButton();
+                }, 100);
+            });
+
+            // also move when user tries to tap near it (extra precaution on touch devices)
+            buttonArea.addEventListener('touchstart', function(e) {
+                // if the touch target is not the no button itself but close, we could move? optional
+                // we only move if no button is not disabled
+                if (noBtn.disabled) return;
+                // but we don't want to move on every touch, only when they aim for no
+                // we'll check if touch is near no button? simpler: just move on any touch in area? that's too aggressive.
+                // rely on noBtn's own listeners.
+            });
+        })();
+    </script>
+</body>
+</html>
